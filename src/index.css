@@ -1,0 +1,1005 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+/* Force permanent light mode */
+:root {
+  color-scheme: light; /* ignores OS dark mode */
+  
+}
+
+/* Override any dark:* styles */
+html.dark, .dark {
+  all: unset; /* removes dark mode styles entirely */
+}
+*{
+  padding: 0px;
+  margin: 0px;
+
+  box-sizing: border-box;
+  font-family: Mulish,Verdana, Geneva, Tahoma, sans-serif;
+}
+
+a{
+  color: inherit;
+  text-decoration: none;
+}
+.navigation{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  cursor: pointer;
+  padding:50px 10px;
+  background-image:linear-gradient(180deg,rgb(255, 189, 145),rgb(255, 233, 226)) ;
+
+
+}
+.navigation .header{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 20px;
+  
+}
+.navigation .header .images{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navigation .header .title{
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+  column-gap: 20px;
+}
+.navigation .header .title h2{
+font-size: 20px;
+}
+.navigation .header .title h3{
+  font-weight: 400;
+  font-size:16px;
+  display: flex;
+  column-gap: 0px;
+ 
+ 
+
+}
+
+.navigation .header .seel{
+  width: 60px;
+  height: 60px;
+  filter: saturate(0.7) contrast(1.5);
+ 
+}
+
+.navigation .header .logo{
+  filter: saturate(1.5) contrast(1.5);
+}
+.navigation .header h5{
+  color: rgb(136, 13, 13);
+}
+.navigation .header img{
+  width:90px;
+  height:90px;
+  border-radius: 50%;
+
+}
+.line-height{
+background-color: rgb(242, 109, 61);
+height: 5px;
+}
+.navigation .options ul{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap:30px;
+  font-weight: 700;
+  list-style: none;
+}
+.navigation .options ul li{
+ padding: 10px 20px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ column-gap: 10px;
+ transition: all .5s;
+ border-radius: 5px;
+}
+.navigation .options ul li:first-child{
+  background-color: orangered;
+  color: white ;
+}
+.navigation .options ul li:hover{
+  color: white;
+  background-color: orangered;
+}
+.navigation .buttons ul{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  column-gap: 30px;
+}
+.navigation .buttons ul li{
+  background-color: rgb(251, 89, 31);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: all 0.5s;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+}
+.navigation .buttons ul li:hover{
+  background-color: rgb(71, 0, 0);
+}
+/*---------------------------- ImageSlider.css --------------------------------*/
+
+
+/* Basic height and width for the slider container */
+.keen-slider {
+  width: 50px;
+  height:300px;
+  overflow: hidden;
+  
+}
+
+/* Common slide styling */
+.slide {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: 300px;
+  height: 100%;
+}
+
+
+/* Overlay content */
+.slide-overlay {
+  position: absolute;
+  bottom: 15%;
+  left: 10%;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 25px 35px;
+  border-radius: 10px;
+  color: white;
+  max-width: 60%;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.slide-overlay h2 {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.slide-overlay p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+.slide-overlay .buttons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 20px;
+     height: 100px;
+}
+.slide-overlay .buttons button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 10px;
+ height: 40px;
+ width: 150px;
+ border: none;
+ border-radius: 5px;
+ display: flex;
+ align-items: center;
+ transition: all 0.5s;
+}
+.slide-overlay .buttons button:hover{
+    transform: scale(1.1);
+
+}
+.slide-overlay .buttons .btn2{
+    background-color: rgb(0, 110, 92);
+    color: white;
+}
+
+/* Optional animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slider-wrapper {
+  position: relative;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.7);
+  border: none;
+  padding: 12px 16px;
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.arrow:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.left-arrow {
+  left: 20px;
+}
+
+.right-arrow {
+  right: 20px;
+}
+/*----------------------------------------------------Why To Choose Us--------------------------------------------------*/
+
+.whyToChooseUs{
+display: flex;
+flex-direction: column;
+padding:50px 50px;
+row-gap: 40px;
+}
+.whyToChooseUs .header{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding:20px;
+  row-gap:50px;
+}
+.whyToChooseUs .header p{
+  width: 1000px;
+  line-height:30px;
+  text-align: center;
+ font-size: 18px;
+}
+.whyToChooseUs .specifications{
+  display: flex;
+  column-gap:30px;
+  align-items: center;
+  justify-content: center;
+}
+.whyToChooseUs .specifications .specification{
+  width: 300px;
+  height:350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  row-gap: 20px;
+ padding:30px;
+ transition: all 1s;
+ background-color: rgb(181, 102, 255);
+  color: white;
+ border-radius: 10px;
+ cursor: pointer;
+}
+.specification .title{
+  font-weight:800;
+  color: black;
+}
+.whyToChooseUs .specifications .specification:hover{
+ background-color:green;
+
+}
+
+.whyToChooseUs .specifications .specification p{
+  
+  line-height: 25px;
+  color:rgb(184, 184, 184);
+}
+.whyToChooseUs .specifications .specification h3{
+  color: white;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+
+/* -------------------------------------------------- Car scroller -------------------------------------------*/
+
+.scroller-container {
+  width: 100%;
+  margin: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 50px;
+  padding: 80px 0px;
+  background-color: #f7f7f7;
+  
+}
+.scroller-container .scroller-container-header{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap:20px;
+}
+.scroller-container .scroller-container-p{
+  width: 70%;
+  font-size:18px;
+  line-height: 30px;
+  text-align: center;
+  color: #555;
+}
+.scroller-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.car-cards{
+  padding:0px 20px;
+  width: 80%;
+
+}
+.car-card {
+  background:inherit;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s;
+  cursor: pointer;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 10px;
+  box-sizing: border-box;
+ 
+
+}
+
+.car-card:hover {
+  transform: scale(1.01);
+}
+
+.car-image {
+  width: 350px;
+  height:200px;
+  object-fit: fill;
+  border-radius: 10px;
+}
+
+.car-name {
+  margin: 10px 0;
+}
+
+.car-price {
+  color: green;
+  font-weight: bold;
+}
+
+.car-desc {
+  font-size: 14px;
+  color: #555;
+  width: 200px;
+}
+.car-card-btn{
+  display: flex;
+  column-gap: 10px;
+}
+.book-btn,.enqury-btn {
+  background: #ff5733;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  display: flex;align-items: center;
+  justify-content: center;
+  column-gap: 5px;
+}
+.enqury-btn{
+  background-color: green;
+}
+.book-btn:hover {
+  background: #e14d2a;
+}
+
+.arrow-btn {
+  width: 60px;
+  height:60px;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  opacity: 0.7;
+  font-size: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+}
+
+.arrow-btn.next {
+  right: 10px;
+}
+
+.arrow-btn.prev {
+  left: 10px;
+}
+
+/*------------------------------------- popularJourney --------------------------*/
+.popularJourney{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  row-gap: 40px;
+  padding: 80px 50px;
+}
+.popularJourney-header{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 20px;
+  width:1050px;
+  text-align: center;
+}
+.popularJourney-header p{
+  font-size: 18px;
+}
+.journey-buttons ul{
+  display: flex;
+  list-style: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap:50px;
+  row-gap:10px; 
+}
+.journey-buttons ul li{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width:fit-content;
+  padding: 10px 25px;
+  color: white;
+  font-weight: 800;
+  border-radius: 10px;
+   background-color: darkcyan;
+   cursor: pointer;
+}
+
+.journey-buttons ul li:hover{
+  background-color: orangered;
+}
+
+.popularJourney-cards{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.offerCard{
+  width:350px;
+  
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: aliceblue;
+  row-gap: 10px;
+  padding-bottom:20px;
+  border-radius:5px;
+  overflow: hidden;
+   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+   
+  
+}
+.offerCard .image{
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.offerCard .image img:hover{
+   filter: contrast(1.2) saturate(0.5) brightness(1.1)
+}
+.offerCard .image img {
+  width: 100%;        /* full width of parent */
+
+  filter: contrast(1.2) saturate(1.5) brightness(0.9);
+   display: block;
+}
+
+.offerCard .image p{
+  text-align: center;
+  width: 100%;
+  font-size:18px;
+  padding: 10px 0%;
+  background-color: rgb(0, 0, 0);
+  color: white;
+  font-weight: 800;
+}
+.offerCard .info{
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px; 
+  padding: 10px 15px;
+}
+.offerCard .buttons{
+  display: flex;
+  align-items: center;
+  column-gap: 20px;
+}
+.offerCard .buttons button{
+  width: 150px;
+  height:35px;
+   width: 150px;
+  height:35px;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+  transition: all .5s;
+}
+.offerCard .buttons button:hover{
+  transform: scale(1.05);
+}
+.offerCard .buttons button:nth-child(even){
+
+  background-color: rgb(153, 153, 0);
+}
+.offerCard .buttons button:nth-child(odd){
+
+  background-color: green;
+}
+
+.footer{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  background-color: rgb(59, 59, 59);
+  color: white;
+  padding-top:50px;
+  row-gap: 50px;
+}
+.footer .footer-content{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.footer .footer-content .address-info{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  row-gap:10px;
+  column-gap: 20px;
+}
+.footer .footer-content .address-info img{
+  width: 150px;
+  height: 150px;
+  filter: saturate(2);
+}
+.footer .footer-content .address-info .info{
+display: flex;
+flex-direction: column;
+row-gap: 10px;
+}
+.footer-content .our-offeres ul,.our-keyword ul{
+  display: flex;
+  flex-direction: column;
+  row-gap:15px;
+
+}
+.footer-copyright{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+  width: 100%;
+  padding: 10px 0px;
+  color: #797979;
+}
+.contactUs{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap:50px;
+  padding: 10px;
+  background-color: #f5f5f5;
+  padding: 50px 0px;
+}
+
+.inner-contactUs{
+  display: flex;
+ align-items: center;
+ justify-content: space-around;
+}
+.inner-contactUs .contactForm{
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 10px;
+}
+.inner-contactUs .contactForm input{
+  width:550px;
+  height: 40px;
+  padding: 10px 20px;
+}
+.inner-contactUs .contactForm textarea{
+  width: 550px;
+  height: 100px;
+  padding: 10px 20px;
+}
+.inner-contactUs .contactLocation{
+  width: 40%;
+}
+.inner-contactUs .contactLocation iframe{
+  width: 600px;
+  height:400px;
+  border: 5px solid rgb(158, 158, 158);
+  border-radius: 10px;
+}
+.inner-contactUs .contactForm button{
+  width: 200px;
+  height: 40px;
+  font-size: 18px;
+  background-color: orangered;
+  border: none;
+  color: white;
+  border-radius: 10px;
+}
+.menu-icon{
+  display: none;
+}
+.mobileNavBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 30px;
+  margin-top: -15px;
+  background-color: rgb(255, 228, 219);
+}
+
+.mobileNavBar h2 {
+  font-size: 18px;
+  background-color: orangered;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+}
+
+.Nav-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  max-height: 0;           /* hidden by default */
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: max-height 0.6s ease, opacity 0.6s ease, transform 0.6s ease;
+
+  color: rgb(115, 33, 33);
+  background-image: linear-gradient(
+    180deg,
+    rgb(255, 228, 219),
+    rgb(255, 205, 189),
+    rgb(255, 162, 129)
+  );
+}
+
+/* when nav is open */
+.Nav-list.open {
+  max-height: 400px;       /* enough to fit content */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.Nav-list ul {
+  width: 100%;
+  list-style: none;
+  padding: 20px 0px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+}
+
+.Nav-list ul li {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  color: black;
+  font-weight: bolder;
+  cursor: pointer;
+}
+
+.Nav-list ul li:hover {
+  background-color: rgb(13, 0, 255);
+  color: white;
+}
+
+.mobileNavBar-con {
+  display: none;
+}
+
+
+/*----------------------------------- message-------------------------------------*/
+.message{
+  width:600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap:50px;
+  padding: 40px;
+
+}
+.message img{
+  width: 250px;
+  height: 250px;
+  border-radius: 0px 50px 0px 50px; 
+}
+.message .info{
+  width: 50%;
+  min-width: 280px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  row-gap:20px;
+  line-height: 25px;
+
+}
+.hero{
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  height:550px;
+ background-color: #eeeeee;
+}
+@media screen and (max-width:1200px){
+  .hero{
+    flex-direction:column;
+    height: auto;
+  }
+  .message{
+    flex-direction: column;
+    row-gap:50px;
+    padding: 20px 5px;
+    width: 100%;
+  }
+  .message img{
+    width: 200px;
+    height:200px;
+  }
+  .message .info{
+    width: 100%;
+    padding: 0px 20px;
+  }
+  .navigation .buttons{
+    display: none;
+  }
+  .inner-contactUs .contactForm input{
+  width:300px;
+  height: 40px;
+  padding: 10px 20px;
+}
+.inner-contactUs .contactForm textarea{
+  width: 300px;
+}
+.inner-contactUs .contactLocation iframe{
+  width: 400px;
+  height:300px;
+  border: 5px solid rgb(158, 158, 158);
+  border-radius: 10px;
+}
+.keen-slider {
+  width: 100%;
+  height:300px;
+}
+
+}
+@media screen and (max-width:700px){
+.mobileNavBar-con{
+  display: block;
+}
+  .navigation .options{
+    display: none;
+  }
+  .navigation .header{
+    width: 100%;
+  }
+  .navigation .header .title{
+    width: 100%;
+  }
+  .navigation .header .title h2{
+    width:200px;
+  }
+   .navigation .header .title h3{
+     width:250px;
+     display: flex;
+     column-gap: 0px;
+   }
+   .keen-slider {
+  width: 100%;
+  height:135px;
+}
+.whyToChooseUs{
+  padding:10px 10px;
+  text-align: center;
+  row-gap: 10px;
+}
+.whyToChooseUs .header{
+  row-gap: 15px;
+}
+.whyToChooseUs .header h1{
+  font-size:25px;
+}
+  .whyToChooseUs .header p{
+    width: 100%;
+  }
+  .whyToChooseUs .specifications{
+    flex-wrap: wrap;
+    row-gap: 20px;
+  }
+   .popularJourney-header{
+    width: 100%;
+   }
+  .popularJourney-header p{
+    width: 100%;
+  }
+  .car-image {
+  width: 250px;
+  height:150px;
+  object-fit: fill;
+  border-radius: 10px;
+}
+.inner-contactUs{
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 30px;
+  column-gap: 0px;
+}
+.inner-contactUs .contactLocation iframe{
+ width: 350px;
+  margin-left: -110px;
+}
+.scroller-container{
+  padding: 30px 10px;
+}
+
+
+
+
+
+
+.scroller-container {
+  row-gap: 50px;
+  padding: 40px 0px;
+  background-color: #f7f7f7;
+  
+}
+
+.car-cards{
+  padding:0px 0px;
+  width: 100%;
+
+}
+
+
+.navigation{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scroller-container-header{
+  padding: 10px 0px;
+}
+.scroller-container .scroller-container-p{
+  width: 90%;
+}
+.popularJourney{
+  row-gap: 40px;
+  padding: 40px 20px;
+  
+}
+.popularJourney-header p{
+  line-height: 30px;
+  color: #797979;
+}
+.footer-content{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  row-gap:40px;
+}
+.footer-content .address-info img{
+  width: 100px !important;
+  height: 100px !important;
+}
+.footer-content .address-info .info h2{
+  font-size: 18px;
+}
+.footer-content .address-info .info p{
+  font-size: 14px;
+}
+.footer-copyright{
+  padding: 10px 10px;
+  text-align: center;
+}
+
+.navigation .header .title{
+  width: 200px;
+  row-gap: 5px;
+}
+.menu-icon{
+  display: block;
+}
+.navigation .header .title h2{
+font-size: 20px;
+font-weight: bolder;
+}
+.navigation .header .title h3{
+  font-weight: 400;
+  font-size:18px;
+}
+
+.navigation .header .seel{
+  width: 60px;
+  height: 60px;
+  filter: saturate(0.7) contrast(1.5);
+ 
+}
+.navigation {
+  padding:25px 0px;
+}
+.mobileNavBar{
+  padding:auto 0px;
+}
+.mobileNavBar h2{
+  font-size: 12px;
+  background-color: orangered;
+  padding:8px 10px;
+}
+.line-height{
+  margin-top:-15px;
+
+}
+}
+
