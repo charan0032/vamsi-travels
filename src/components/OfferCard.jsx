@@ -17,7 +17,7 @@ const OfferCard = ({TravelRoute,image,CoveredAreas,Days,TripType,Note,contactPag
             <p><b>Note : {Note} - <span style={{color:"orangered",fontWeight:"900"}}> Free</span></b></p>
         </div>
         <div className="buttons">
-            <button> <BiSolidPhoneCall size={20}/><a href="tel:9876765678">Call Now</a></button>
+            <button> <BiSolidPhoneCall size={20}/><a href="tel:8143413999">Call Now</a></button>
             <button onClick={()=>{
               contactPage.current.scrollIntoView({ behavior: "smooth" });
             }}> <RiLoginBoxFill size={20} />Enquiry</button>
