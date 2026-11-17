@@ -1036,28 +1036,36 @@ html {scroll-behavior:smooth;}
 .offers-journey-cards .offerCard .buttons {margin-top:auto;}
 .journey-details-link {color:#b72f00;font-weight:700;text-align:center;}
 
-/* Keep rental slides inside their viewport and align card actions. */
-.scroller-container, .car-cards, .car-cards .slick-slider {min-width:0;max-width:100%;}
-.car-cards .slick-track {display:flex;align-items:stretch;}
-.car-cards .slick-slide {height:auto;}
-.car-cards .slick-slide > div {height:100%;}
-.car-cards .car-card {height:100%;width:100%;min-width:0;}
-.car-cards .car-image {max-width:100%;object-fit:contain;flex-shrink:0;}
-.car-cards .car-card-btn {margin-top:auto;max-width:100%;}
-.car-cards .car-card-btn > a {min-height:44px;white-space:nowrap;}
+/* CSS determines the visible card count before JavaScript loads. */
+.scroller-container,.car-cards,.rental-carousel {min-width:0;max-width:100%;}
+.rental-carousel {position:relative;padding-bottom:32px;}
+.rental-track {display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / 3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;}
+.rental-track::-webkit-scrollbar {display:none;}
+.rental-slide {min-width:0;scroll-snap-align:start;scroll-snap-stop:always;}
+.rental-slide .car-card {height:100%;width:100%;min-width:0;}
+.rental-slide .car-image {max-width:100%;object-fit:contain;flex-shrink:0;}
+.rental-slide .car-card-btn {margin-top:auto;max-width:100%;}
+.rental-slide .car-card-btn > a {min-height:44px;white-space:nowrap;}
+.rental-dots {display:flex;justify-content:center;position:absolute;bottom:0;left:0;right:0;}
+.rental-dots button {display:grid;place-items:center;width:28px;height:28px;cursor:pointer;}
+.rental-dots span {width:6px;height:6px;background:#999;border-radius:50%;}
+.rental-dots [aria-current="true"] span {background:#222;}
 @media(max-width:767px){
  .car-cards {width:100%;padding:0 16px 24px;}
- .car-cards .slick-slider {padding-bottom:62px;}
- .car-cards .car-card {padding:16px 12px;gap:12px;}
- .car-cards .car-image {width:100%;max-width:320px;height:180px;}
- .car-cards .car-name {margin:0;line-height:1.3;}
- .car-cards .car-price {max-width:100%;line-height:1.5;}
- .car-cards .car-desc {width:100%;max-width:320px;line-height:1.6;}
- .car-cards .car-card-btn {width:100%;max-width:320px;gap:10px;}
- .car-cards .car-card-btn > a {flex:1;min-width:0;margin-top:8px;padding:10px 8px;}
- .car-cards .arrow-btn {top:auto;bottom:6px;transform:none;width:44px;height:44px;padding:4px;}
- .car-cards .arrow-btn svg {width:36px;height:36px;}
- .car-cards .arrow-btn.prev {left:calc(50% - 70px);}
- .car-cards .arrow-btn.next {right:calc(50% - 70px);}
- .car-cards .slick-dots {bottom:-16px;left:0;width:100%;}
+ .rental-carousel {padding-bottom:86px;}
+ .rental-track {grid-auto-columns:100%;}
+ .rental-slide .car-card {padding:16px 12px;gap:12px;}
+ .rental-slide .car-image {width:100%;max-width:320px;height:180px;}
+ .rental-slide .car-name {margin:0;line-height:1.3;}
+ .rental-slide .car-price {max-width:100%;line-height:1.5;}
+ .rental-slide .car-desc {width:100%;max-width:320px;line-height:1.6;}
+ .rental-slide .car-card-btn {width:100%;max-width:320px;gap:10px;}
+ .rental-slide .car-card-btn > a {flex:1;min-width:0;margin-top:8px;padding:10px 8px;}
+ .rental-carousel .arrow-btn {top:auto;bottom:34px;transform:none;width:44px;height:44px;padding:4px;}
+ .rental-carousel .arrow-btn svg {width:36px;height:36px;}
+ .rental-carousel .arrow-btn.prev {left:calc(50% - 70px);}
+ .rental-carousel .arrow-btn.next {right:calc(50% - 70px);}
 }
+
+/* Permit page scroll to continue beyond the first/last hero banner. */
+.hero-banner-scroller {max-width:100%;overflow-x:hidden;overscroll-behavior-y:auto;scroll-snap-type:y proximity;touch-action:pan-y pinch-zoom;}

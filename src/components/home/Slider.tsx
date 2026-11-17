@@ -1,3 +1,4 @@
+import HeroBannerScroller from "./HeroBannerScroller";
 import Image from "next/image";
 
 
@@ -27,7 +28,7 @@ const Slider = () => {
   ];
 
   return (
-    <div className="carousel carousel-vertical rounded-box h-80 w-160 max-md:h-45 max-md:w-90">
+    <HeroBannerScroller>
       {slides.map((item, index) => {
         return (
           <div key={index} className="carousel-item h-full w-full">
@@ -39,7 +40,7 @@ const Slider = () => {
           </div>
         );
       })}
-    </div>
+    </HeroBannerScroller>
   );
 };
 
