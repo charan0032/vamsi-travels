@@ -1035,3 +1035,29 @@ html {scroll-behavior:smooth;}
 .offers-journey-cards .offerCard {height:100%;justify-content:flex-start;}
 .offers-journey-cards .offerCard .buttons {margin-top:auto;}
 .journey-details-link {color:#b72f00;font-weight:700;text-align:center;}
+
+/* Keep rental slides inside their viewport and align card actions. */
+.scroller-container, .car-cards, .car-cards .slick-slider {min-width:0;max-width:100%;}
+.car-cards .slick-track {display:flex;align-items:stretch;}
+.car-cards .slick-slide {height:auto;}
+.car-cards .slick-slide > div {height:100%;}
+.car-cards .car-card {height:100%;width:100%;min-width:0;}
+.car-cards .car-image {max-width:100%;object-fit:contain;flex-shrink:0;}
+.car-cards .car-card-btn {margin-top:auto;max-width:100%;}
+.car-cards .car-card-btn > a {min-height:44px;white-space:nowrap;}
+@media(max-width:767px){
+ .car-cards {width:100%;padding:0 16px 24px;}
+ .car-cards .slick-slider {padding-bottom:62px;}
+ .car-cards .car-card {padding:16px 12px;gap:12px;}
+ .car-cards .car-image {width:100%;max-width:320px;height:180px;}
+ .car-cards .car-name {margin:0;line-height:1.3;}
+ .car-cards .car-price {max-width:100%;line-height:1.5;}
+ .car-cards .car-desc {width:100%;max-width:320px;line-height:1.6;}
+ .car-cards .car-card-btn {width:100%;max-width:320px;gap:10px;}
+ .car-cards .car-card-btn > a {flex:1;min-width:0;margin-top:8px;padding:10px 8px;}
+ .car-cards .arrow-btn {top:auto;bottom:6px;transform:none;width:44px;height:44px;padding:4px;}
+ .car-cards .arrow-btn svg {width:36px;height:36px;}
+ .car-cards .arrow-btn.prev {left:calc(50% - 70px);}
+ .car-cards .arrow-btn.next {right:calc(50% - 70px);}
+ .car-cards .slick-dots {bottom:-16px;left:0;width:100%;}
+}

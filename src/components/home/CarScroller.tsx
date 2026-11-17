@@ -13,8 +13,8 @@ export default function CarScroller() {
             <p className="car-price">{car.price}</p>
             <p className="car-desc">{car.desc}</p>
             <div className="car-card-btn">
-             <button className="enqury-btn w-30 px-5 py-10"><a href={`https://wa.me/918143413999?text=${encodeURIComponent(`Hi, I would like to enquire about ${car.name} rental from Kakinada. Please confirm availability and the total fare for my route.`)}`} target="_blank">Book Now</a> </button>
-            <button className="book-btn w-30 px-5 py-10"> <BiSolidPhoneCall size={20}/> <a href="tel:8143413999">Call Now</a></button>
+             <a className="enqury-btn" href={`https://wa.me/918143413999?text=${encodeURIComponent(`Hi, I would like to enquire about ${car.name} rental from Kakinada. Please confirm availability and the total fare for my route.`)}`} target="_blank" rel="noopener noreferrer">Book Now</a>
+             <a className="book-btn" href="tel:+918143413999"><BiSolidPhoneCall size={20}/>Call Now</a>
             </div>
            
           </div>

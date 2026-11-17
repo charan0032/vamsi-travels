@@ -35,6 +35,7 @@ const MobileNavBar = () => {
       <div className={`Nav-list ${nav ? "open" : ""}`}>
         <ul>
           <li><Link href="/" onClick={() => setNav(false)}>Home</Link></li>
+          <li><Link href="/tour-packages" onClick={() => setNav(false)}>Offers</Link></li>
           <li><Link href="/services" onClick={() => setNav(false)}>Services</Link></li>
           <li><Link href="/contact" onClick={() => setNav(false)}>Contact Us</Link></li>
           <li><Link href="/fleet" onClick={() => setNav(false)}>Rental Cars</Link></li>
