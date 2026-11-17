@@ -1,3 +1,4 @@
+import {brand,city} from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import {hubs, services, packages} from "@/data/seo-routes";
@@ -10,8 +11,9 @@ const Footer = () => {
         <div className="address-info">
           <Image unoptimized width={600} height={400} src={logo} alt="Vamsi Travels Kakinada logo" />
           <div className="info">
-            <h2 className="text-2xl font-bold text-orange-600">Car Travel Agency In Kakinada</h2>
-            <p>Kakinada, Andhra Pradesh</p>
+            <h2 className="text-2xl font-bold text-orange-600">{brand} in {city}</h2>
+            <p>Car rentals, cabs &amp; tour packages</p>
+            <p>{city}, Andhra Pradesh</p>
             <p><a href="mailto:contact@vamsitravelskakinada.com">contact@vamsitravelskakinada.com</a></p>
             <p><a href="tel:+918143413999">8143413999</a> || <a href="tel:+919966238008">9966238008</a></p>
           </div>

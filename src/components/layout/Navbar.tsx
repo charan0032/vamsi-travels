@@ -21,7 +21,7 @@ const Navigation = () => {
           <Image unoptimized width={600} height={400} src={seel} className="seel" alt="Vamsi Travels Kakinada" />
         </div>
         <div className="title">
-          <h2 className="font-bold text-2xl">{brand} </h2>
+          <h2 className="font-bold text-2xl"><Link href="/" aria-label={`${brand} in ${city} — home`}>{brand}</Link></h2>
           <h3 className="font-bold"><FaLocationDot color="red"/> <span style={{marginLeft:"5px"}}>{city}</span></h3>
         </div>
         
@@ -30,7 +30,7 @@ const Navigation = () => {
       <nav className="options" aria-label="Main navigation">
         <ul >
           <li><Link href="/about"> <AiFillHome size={20} /> About Us</Link></li>
-          <li><Link href="/tour-packages"> <BiSolidOffer size={20}/> Offeres </Link></li>
+          <li><Link href="/tour-packages"> <BiSolidOffer size={20}/> Offers </Link></li>
           <li><Link href="/contact"> <FaHeadphones size={20} /> Contact Us</Link></li>
           <li><Link href="/fleet"> <MdCarRental size={22} /> Rental Cars</Link></li>
         </ul>
