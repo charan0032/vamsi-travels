@@ -1,0 +1,1 @@
+export default function MobileBookingBar(){return <nav className="mobile-booking-bar" aria-label="Quick booking"><a href="tel:+918143413999">Call for a cab</a><a href="https://wa.me/918143413999?text=Hi%2C%20I%20would%20like%20a%20quote%20for%20a%20trip%20from%20Kakinada.">WhatsApp quote</a></nav>}

@@ -551,7 +551,7 @@ justify-content: center;
   align-items: center;
   column-gap: 20px;
 }
-.offerCard .buttons button{
+.offerCard .buttons button, .offerCard .buttons .enquiry-link{
   width: 150px;
   height:35px;
    width: 150px;
@@ -566,10 +566,10 @@ justify-content: center;
   column-gap: 10px;
   transition: all .5s;
 }
-.offerCard .buttons button:hover{
+.offerCard .buttons button:hover, .offerCard .buttons .enquiry-link:hover{
   transform: scale(1.05);
 }
-.offerCard .buttons button:nth-child(even){
+.offerCard .buttons button:nth-child(even), .offerCard .buttons .enquiry-link{
 
   background-color: rgb(153, 153, 0);
 }
@@ -866,7 +866,7 @@ row-gap: 10px;
 .whyToChooseUs .header{
   row-gap: 15px;
 }
-.whyToChooseUs .header h1{
+.whyToChooseUs .header h2{
   font-size:25px;
 }
   .whyToChooseUs .header p{
@@ -1003,3 +1003,35 @@ font-weight: bolder;
 }
 }
 
+
+/* Semantic links inherit the original navigation layout. */
+.navigation .options li > a {display:flex;align-items:center;gap:5px;}
+
+.seo-links {display:flex;flex-wrap:wrap;gap:12px 24px;padding:20px 30px;background:#111;color:white;font-size:14px;}
+.seo-page {padding:40px 5%;display:flex;flex-direction:column;gap:30px;background:#f7f7f7;}
+.seo-page header,.seo-page section {display:flex;flex-direction:column;gap:16px;}
+.seo-page h1,.seo-page h2,.seo-route-grid a {color:orangered;}
+.seo-route-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+.seo-route-grid article {background:white;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px;}
+html {scroll-behavior:smooth;}
+
+.travel-eyebrow {color:#a62d00;font-weight:800;}
+.lead-actions {display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.lead-actions a {padding:12px 18px;border-radius:6px;font-weight:800;color:white;}
+.lead-call {background:#d63800;}
+.lead-whatsapp {background:#126f3b;}
+.booking-note {font-size:13px;line-height:1.5;max-width:360px;color:#555;}
+.contactForm label {align-self:flex-start;font-weight:700;}
+.mobile-booking-bar {display:none;}
+@media(max-width:700px){
+ body {padding-bottom:76px;}
+ .mobile-booking-bar {display:flex;position:fixed;bottom:0;left:0;right:0;z-index:1000;background:white;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -2px 12px #0002;}
+ .mobile-booking-bar a {flex:1;text-align:center;padding:12px 8px;border-radius:6px;background:#d63800;color:white;font-weight:800;}
+ .mobile-booking-bar a:last-child {background:#126f3b;}
+ .message .info h1 {font-size:26px;line-height:1.25;}
+}
+
+.offers-journey-cards {align-items:stretch;}
+.offers-journey-cards .offerCard {height:100%;justify-content:flex-start;}
+.offers-journey-cards .offerCard .buttons {margin-top:auto;}
+.journey-details-link {color:#b72f00;font-weight:700;text-align:center;}
