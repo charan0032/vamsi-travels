@@ -3,6 +3,7 @@ import MobileBookingBar from "@/components/layout/MobileBookingBar";
 import {primary} from "@/lib/site";
 import type { Metadata } from "next";
 import "../index.css";
+import "../professional.css";
 import Navbar from "@/components/layout/Navbar";
 import MobileNavBar from "@/components/layout/MobileNavBar";
 import Footer from "@/components/layout/Footer";

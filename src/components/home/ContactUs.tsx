@@ -1,13 +1,6 @@
 import BookingForm from "./BookingForm";
-export default function ContactUs() {
-  return (
-    <div className="contactUs" id="contact">
-      <h2 className="text-3xl font-bold">Contact Us</h2>
-      <div className="inner-contactUs">
-<BookingForm/>        <div className="contactLocation">
-          <iframe title="Vamsi Travels Kakinada location" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3816.21863395795!2d82.23188867515536!3d16.96379268385295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDU3JzQ5LjciTiA4MsKwMTQnMDQuMSJF!5e0!3m2!1sen!2sin!4v1754752809173!5m2!1sen!2sin"></iframe>
-        </div>
-      </div>
-    </div>
-  );
-}
+export default function ContactUs(){return <section className="booking-section" id="contact" aria-labelledby="booking-title">
+ <div className="section-heading"><span className="eyebrow">LET’S PLAN YOUR JOURNEY</span><h2 id="booking-title">Get a quote for your next trip</h2><p>Tell us where you’re going. Our Kakinada team will help you choose a vehicle and confirm the fare.</p></div>
+ <div className="booking-grid"><div className="booking-panel"><h3>Your travel details</h3><p className="panel-intro">A few details are all we need to get started.</p><BookingForm/></div>
+ <aside className="booking-aside"><div className="contact-details"><span className="eyebrow">PREFER TO TALK?</span><h3>Speak with Vamsi Travels</h3><p>Kakinada, Andhra Pradesh</p><div className="contact-phone-links"><a href="tel:+918143413999">81434 13999</a><a href="tel:+919966238008">99662 38008</a></div><a className="contact-email" href="mailto:contact@vamsitravelskakinada.com">contact@vamsitravelskakinada.com</a><p className="contact-caption">Local cabs · Airport transfers · Outstation trips</p></div><div className="booking-map"><iframe title="Vamsi Travels Kakinada location" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3816.21863395795!2d82.23188867515536!3d16.96379268385295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDU3JzQ5LjciTiA4MsKwMTQnMDQuMSJF!5e0!3m2!1sen!2sin!4v1754752809173!5m2!1sen!2sin"/><a href="https://www.google.com/maps?q=16.963806,82.234472" target="_blank" rel="noopener noreferrer">Open location in Google Maps ↗</a></div></aside></div>
+ </section>}

@@ -1,52 +1,8 @@
 import {brand,city} from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
-import {hubs, services, packages} from "@/data/seo-routes";
-import React from "react";
-const logo = "/assets/images/logo.png";
-const Footer = () => {
-  return (
-    <footer className="footer">
-      <div className="footer-content">
-        <div className="address-info">
-          <Image unoptimized width={600} height={400} src={logo} alt="Vamsi Travels Kakinada logo" />
-          <div className="info">
-            <h2 className="text-2xl font-bold text-orange-600">{brand} in {city}</h2>
-            <p>Car rentals, cabs &amp; tour packages</p>
-            <p>{city}, Andhra Pradesh</p>
-            <p><a href="mailto:contact@vamsitravelskakinada.com">contact@vamsitravelskakinada.com</a></p>
-            <p><a href="tel:+918143413999">8143413999</a> || <a href="tel:+919966238008">9966238008</a></p>
-          </div>
-        </div>
-        <div className="our-offeres">
-          <ul>
-            <li><Link href="/tour-packages/kakinada-to-srisailam">Srisailam Tour</Link></li>
-            <li><Link href="/tour-packages/kakinada-to-tirupathi">Tirupathi Trip</Link></li>
-            <li><Link href="/tour-packages/kakinada-to-araku">Aruku Package</Link></li>
-            <li><Link href="/tour-packages/kakinada-to-annavaram">Annavaram Temple</Link></li>
-            <li><Link href="/tour-packages/kakinada-to-bhadrachalam">Bhadrachalam </Link></li>
-            <li><Link href="/tour-packages/kakinada-to-vijayawada">Vijayawada Plan</Link></li>
-          </ul>
-        </div>
-        <div className="our-keyword">
-          <ul>
-            <li><Link href="/services">Best Travel Service in Kakinada</Link></li>
-            <li><Link href="/fleet">Best Car Rentals in Kakinada</Link></li>
-            <li><Link href="/tour-packages">Best Travelling Offers</Link></li>
-            <li><Link href="/services/local-sightseeing-kakinada">Cab Services in Kakinada</Link></li>
-            <li><Link href="/services/airport-taxi-kakinada">Taxi Services in Kakinada</Link></li>
-          </ul>
-        </div>
-      </div>
-
-      <nav className="seo-links" aria-label="Services and tour packages">{[...hubs, ...services, ...packages].map(route => <Link key={route.href} href={route.href}>{route.title}</Link>)}</nav>
-      <div className="footer-copyright">
-        <p>
-          Copyright 2025 Vamsi Travels. All Rights Reserved. Developed By <span style={{color:"orangered",opacity:"0.8"}}><a href="https://innosify.com/">Innosify Pvt Ltd</a></span>
-        </p>
-      </div>
-    </footer>
-  );
-};
-
-export default Footer;
+import {hubs,services,packages} from "@/data/seo-routes";
+export default function Footer(){return <footer className="site-footer"><div className="footer-grid"><div className="footer-brand"><Link href="/" className="footer-logo"><Image unoptimized width={64} height={64} src="/assets/images/logo.png" alt="Vamsi Travels logo"/><span>{brand}<small>{city}, Andhra Pradesh</small></span></Link><p>Car rentals, local cabs and tours from Kakinada. Let’s make your next journey simple.</p><a href="tel:+918143413999">81434 13999</a><a href="tel:+919966238008">99662 38008</a><a className="footer-email" href="mailto:contact@vamsitravelskakinada.com">contact@vamsitravelskakinada.com</a></div>
+ <nav aria-label="Explore"><h2>Explore</h2>{hubs.map(r=><Link key={r.href} href={r.href}>{r.href==="/services"?"Our services":r.href==="/tour-packages"?"Tours & offers":r.href==="/fleet"?"Fleet & tariffs":r.href==="/about"?"About Vamsi Travels":"Contact & booking"}</Link>)}</nav>
+ <nav aria-label="Travel services"><h2>Travel services</h2>{services.map(r=><Link key={r.href} href={r.href}>{r.title}</Link>)}</nav>
+ <nav aria-label="Popular journeys"><h2>Popular journeys</h2>{packages.map(r=><Link key={r.href} href={r.href}>{r.title}</Link>)}</nav></div><div className="footer-bottom"><p>© {new Date().getFullYear()} {brand}. All rights reserved.</p><p>Developed by <a href="https://innosify.com/">Innosify Pvt Ltd</a></p></div></footer>}
