@@ -36,7 +36,7 @@ for (const path of paths) {
  const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
  assert(schema.some(s => s["@graph"]?.some(n => n["@type"] === "TravelAgency")));
  if(path!=="/") assert(schema.some(s=>s["@graph"]?.some(n=>n["@type"]==="BreadcrumbList")),`${path}: breadcrumbs`);
- if(path==="/") for(const text of ["Toyota Innova Crysta","Kakinada to Bhadrachalam","Car Rentals &amp; Cabs in Kakinada","Our Rental Service Cars"]) assert(markup.includes(text), `SSR: ${text}`);
+ if(path==="/") for(const text of ["Toyota Innova Crysta","Kakinada to Bhadrachalam","Car Rentals &amp; Cabs","View details &amp; pricing"]) assert(markup.includes(text), `SSR: ${text}`);
 }
 for (const host of [new URL(secondary).host, "www."+new URL(secondary).host, "www."+new URL(primary).host]) {
  const res = await get("/services/airport-taxi-kakinada?from=a%20b&route=1&route=2",host);

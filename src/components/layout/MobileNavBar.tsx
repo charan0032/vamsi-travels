@@ -1,48 +1,15 @@
 "use client";
 import Link from "next/link";
-import React, { useState } from "react";
-import { ImMenu } from "react-icons/im";
-import { BiSolidPhoneCall } from "react-icons/bi";
-import { AiFillCloseCircle } from "react-icons/ai";
-
-const MobileNavBar = () => {
-  const [nav, setNav] = useState(false);
-
-  const navToggle = () => {
-    setNav((e) => !e);
-  };
-
-  return (
-    <div className="mobileNavBar-con">
-      <div className="mobileNavBar">
-        <h2>
-          <BiSolidPhoneCall size={20} />
-          <a href="tel:8143413999">8143413999</a>
-        </h2>
-          <h2>
-          <BiSolidPhoneCall size={20} />
-          <a href="tel:9966238008">9966238008</a>
-        </h2>
-
-        {!nav ? (
-          <button aria-label="Open menu" aria-expanded={nav} onClick={navToggle}><ImMenu size={30} /></button>
-        ) : (
-          <button aria-label="Close menu" aria-expanded={nav} onClick={navToggle}><AiFillCloseCircle size={30} /></button>
-        )}
-      </div>
-
-      {/* animate with class instead of display none */}
-      <div className={`Nav-list ${nav ? "open" : ""}`}>
-        <ul>
-          <li><Link href="/" onClick={() => setNav(false)}>Home</Link></li>
-          <li><Link href="/tour-packages" onClick={() => setNav(false)}>Offers</Link></li>
-          <li><Link href="/services" onClick={() => setNav(false)}>Services</Link></li>
-          <li><Link href="/contact" onClick={() => setNav(false)}>Contact Us</Link></li>
-          <li><Link href="/fleet" onClick={() => setNav(false)}>Rental Cars</Link></li>
-        </ul>
-      </div>
-    </div>
-  );
-};
-
-export default MobileNavBar;
+import {usePathname} from "next/navigation";
+import {useState} from "react";
+const links=[{href:"/",label:"Home"},{href:"/tour-packages",label:"Offers"},{href:"/services",label:"Services"},{href:"/fleet",label:"Rental cars"},{href:"/about",label:"About"},{href:"/contact",label:"Contact"}];
+export default function HeaderNavigation(){
+ const path=usePathname();
+ const [open,setOpen]=useState(false);
+ function isActive(href:string){return href==="/"?path==="/":path===href||path.startsWith(href+"/");}
+ return <div className="masthead-navigation" onKeyDown={event=>{if(event.key==="Escape")setOpen(false);}}>
+ <nav className="masthead-links" aria-label="Main navigation">{links.map(link=><Link key={link.href} href={link.href} aria-current={isActive(link.href)?"page":undefined}>{link.label}</Link>)}</nav>
+ <div className="masthead-actions"><a className="masthead-call" href="tel:+918143413999" aria-label="Call Vamsi Travels on 8143413999"><span className="masthead-desktop-phone">81434 13999</span><span className="masthead-mobile-phone">Call</span></a><Link className="masthead-book" href="/contact" onClick={()=>setOpen(false)}>Book a car</Link><button className="masthead-toggle" type="button" aria-label={open?"Close menu":"Open menu"} aria-controls="mobile-site-menu" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>{open?"Close":"Menu"}</button></div>
+ <nav id="mobile-site-menu" className="masthead-mobile-links" aria-label="Mobile navigation" hidden={!open}>{links.map(link=><Link key={link.href} href={link.href} aria-current={isActive(link.href)?"page":undefined} onClick={()=>setOpen(false)}>{link.label}</Link>)}<div className="masthead-menu-contact"><span>Let’s plan your next journey</span><a href="tel:+918143413999">81434 13999</a><a href="tel:+919966238008">99662 38008</a></div></nav>
+ </div>;
+}

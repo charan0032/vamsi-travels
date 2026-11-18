@@ -1,0 +1,45 @@
+/* Brand and contact details above a dedicated desktop navigation bar. */
+.masthead {position:relative;z-index:100;background:linear-gradient(to bottom,#fff4eb 88px,#202a36 88px);border-bottom:1px solid #18232e;}
+.masthead-inner {max-width:1208px;margin:auto;padding:0 24px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:88px 52px;align-items:center;column-gap:32px;}
+.masthead-brand {display:flex;align-items:center;gap:13px;width:max-content;max-width:100%;color:#202a36;}
+.masthead-logo {width:48px;height:48px;object-fit:cover;border-radius:50%;flex-shrink:0;}
+.masthead-brand-copy {display:flex;flex-direction:column;gap:4px;}
+.masthead-brand-name {font-size:25px;font-weight:800;letter-spacing:-.8px;line-height:1.2;}
+.masthead-brand-location {font-size:11px;color:#65707b;line-height:1.5;}
+.masthead-navigation {display:contents;}
+.masthead-actions {grid-column:2;grid-row:1;justify-self:end;display:flex;align-items:center;gap:12px;}
+.masthead-call,.masthead-book {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;font-size:13px;line-height:1.5;font-weight:800;white-space:nowrap;border-radius:12px;}
+.masthead-call {background:#d94316;color:white;}
+.masthead-call:hover {background:#b83510;}
+.masthead-book {background:white;color:#202a36;border:1px solid #d7cabe;}
+.masthead-book:hover {background:#fffaf7;border-color:#c89476;}
+.masthead-links {grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:52px;align-items:stretch;}
+.masthead-links > a {display:flex;align-items:center;justify-content:center;position:relative;font-size:13px;font-weight:700;color:#dce2e9;border-bottom:3px solid transparent;border-top:3px solid transparent;line-height:1.5;}
+.masthead-links > a:hover {color:white;background:#ffffff0a;}
+.masthead-links > a[aria-current="page"] {color:white;border-bottom-color:#f47b47;background:#ffffff07;}
+.masthead-toggle,.masthead-mobile-phone,.masthead-mobile-links,.masthead-mobile-phones {display:none;}
+@media(max-width:767px){
+ .masthead {background:#fff4eb;border-bottom:1px solid #e8d9cc;}
+ .masthead-inner {grid-template-rows:76px;column-gap:12px;padding:0 20px;}
+ .masthead-brand {gap:10px;}
+ .masthead-logo {width:38px;height:38px;}
+ .masthead-brand-name {font-size:20px;letter-spacing:-.5px;}
+ .masthead-brand-location {font-size:9px;}
+ .masthead-links,.masthead-call,.masthead-book {display:none;}
+ .masthead-toggle {display:inline-flex;align-items:center;justify-content:center;min-width:58px;min-height:42px;padding:8px 12px;border:1px solid #d5c5b7;border-radius:9px;background:#fffaf6;font-size:13px;font-weight:700;color:#202a36;cursor:pointer;}
+ .masthead-mobile-phones {display:grid;grid-template-columns:repeat(2,140px);justify-content:center;gap:12px;padding:0 16px 16px;margin:auto;}
+ .masthead-mobile-phones > a {display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 8px;border-radius:12px;background:#d94316;color:#fff;font-size:14px;font-weight:800;line-height:1.5;white-space:nowrap;}
+ .masthead-mobile-links:not([hidden]) {display:grid;position:absolute;top:100%;left:0;right:0;background:#fffaf6;box-shadow:0 10px 16px #202a360d;border-bottom:1px solid #ded5ce;padding:10px 20px 20px;max-height:calc(100dvh - 136px);overflow:auto;}
+ .masthead-mobile-links > a {padding:13px 12px;border-bottom:1px solid #e9e3df;font-size:15px;font-weight:600;color:#33404e;line-height:1.5;}
+ .masthead-mobile-links > a[aria-current="page"] {color:#be370f;font-weight:800;}
+ .masthead-menu-contact {display:flex;flex-wrap:wrap;gap:8px 24px;padding:20px 12px 0;font-size:13px;color:#33404e;}
+ .masthead-menu-contact > span {width:100%;font-size:12px;color:#65707b;}
+}
+@media(max-width:360px){
+ .masthead-inner {padding:0 16px;gap:8px;}
+ .masthead-logo {width:34px;height:34px;}
+ .masthead-brand-name {font-size:18px;}
+ .masthead-brand-location {font-size:8px;}
+ .masthead-brand {gap:8px;}
+ .masthead-mobile-phones {grid-template-columns:repeat(2,128px);gap:10px;padding-left:12px;padding-right:12px;}
+}

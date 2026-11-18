@@ -1,15 +1,6 @@
-import React from 'react'
-import Message from './Message'
-import Slider from './Slider'
-
-
-const Hero = () => {
-  return (
-    <div className='hero'>
-        <Message/>
-        <Slider/>
-    </div>
-  )
-}
-
-export default Hero
+import RentalCarousel from "./RentalCarousel";
+import {rentalCars} from "@/data/seo-routes";
+import Image from "next/image";
+import Link from "next/link";
+import {city} from "@/lib/site";
+export default function Hero(){return <section className="home-intro" aria-labelledby="home-title"><div className="home-intro-main"><div className="home-intro-copy"><div className="family-welcome"><Image unoptimized width={112} height={112} src="/assets/images/message.jpg" alt="Family photograph shared by Vamsi Travels"/><div><p className="family-welcome-title">Care and safety beyond travel.</p><p>A personal promise from Vamsi Travels: care, comfort and a safe journey.</p></div></div><h1 id="home-title">Car Rentals &amp; Cabs <span className="home-title-location">in {city}</span></h1><p className="home-intro-description">A car for your everyday plans and journeys further afield. Book local rides, airport transfers and outstation trips with our Kakinada team.</p><div className="home-intro-actions"><a className="intro-quote" href="https://wa.me/918143413999?text=Hi%20Vamsi%20Travels%2C%20I%20would%20like%20a%20quote.%20My%20pickup%2C%20destination%20and%20travel%20date%20are%3A">Get a WhatsApp quote</a><a className="intro-phone" href="tel:+918143413999">Call 81434 13999</a></div><p className="home-intro-note">Share your route and dates. We’ll confirm the vehicle and fare.</p></div><div className="intro-fleet" aria-label="Browse our rental cars"><RentalCarousel arrows={false} autoplay>{rentalCars.map((car,index)=><figure className="intro-car" key={car.id}><Image priority={index===0} unoptimized width={660} height={400} src={car.img} alt={`${car.name} rental in Kakinada`}/><figcaption><h3>{car.name}</h3><Link href={`/fleet#rental-car-${car.id}`}>View details &amp; pricing</Link></figcaption></figure>)}</RentalCarousel></div></div></section>}
