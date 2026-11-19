@@ -5,5 +5,5 @@ import PopularJourney from "@/components/home/PopularJourney";
 import ContactUs from "@/components/home/ContactUs";
 import {generatePageMetadata} from "@/lib/seo";
 import {brand, city} from "@/lib/site";
-export const generateMetadata = () => generatePageMetadata(`${city} Travels | ${brand} - Cab, Car Rental & Tour Packages in ${city}`, `Best ${city} travels & car rentals by ${brand}. Book 24/7 local cabs, Rajahmundry airport taxis, outstation cars, and temple tour packages in ${city} at best prices.`);
+export const generateMetadata = () => generatePageMetadata(`${city} Travels & Car Rentals | ${brand}`, `Car travels in ${city} with ${brand}: cars with driver, self-drive rentals, local cabs, airport transfers and tours. Call 8143413999 for a quote.`);
 export default function Home() {return <main><Hero/><WhyToChooseUS/><PopularJourney/><ContactUs/><LocalTravelInfo/></main>;}
