@@ -50,6 +50,22 @@ for (const host of [new URL(secondary).host, "www."+new URL(secondary).host, "ww
   assert.equal(res.headers.get("location"),`${origin}/services/airport-taxi-kakinada?from=a%20b&route=1&route=2`);
  }
 }
+for (const [oldPath,newPath] of [
+ ["/packages","/tour-packages"],
+ ["/packages/","/tour-packages"],
+ ["/packages?category=tourist","/tour-packages"],
+ ["/packages/kakinada-to-antarvedi","/tour-packages/kakinada-to-antarvedi"],
+ ["/packages/kakinada-to-araku?utm_source=old-link","/tour-packages/kakinada-to-araku?utm_source=old-link"]
+]) {
+ for(const host of [new URL(primary).host,"www."+new URL(primary).host]) {
+  const response=await get(oldPath,host);
+  assert.equal(response.status,301,oldPath);
+  assert.equal(response.headers.get("location"),new URL(newPath,primary).href);
+ }
+}
+assert.equal((await get("/lander")).status,404,"obsolete lander remains a real 404");
+assert(!paths.includes("/lander"));
+assert(!paths.some(path=>path.startsWith("/packages")));
 assert.equal((await get("/services/not-a-real-service")).status,404);
 assert.equal((await get("/tour-packages/not-a-real-package")).status,404);
 assert((await (await get("/robots.txt")).text()).includes(`${primary}/sitemap.xml`));

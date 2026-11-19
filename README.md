@@ -87,3 +87,10 @@ The main headline now directly describes car rentals and cabs in Kakinada, with 
 The business owner confirmed self-drive and group travel services. All listed services are indexable, including self-drive and Tempo Traveller rental, and appear in the sitemap and service links. Existing code provides the service-area basis; no additional street address, opening hours, ratings or review count have been invented.
 
 Measure qualified enquiries and bookings, not only positions: use Search Console for non-brand query impressions/clicks and landing pages, and a business call/booking log for source, trip request, quote, confirmed booking and revenue. Analytics conversion events require an actual connected analytics property and must distinguish contact clicks from messages sent or bookings. No analytics or lead-count results are claimed by this code change.
+
+
+## Legacy package URLs (19 November 2026 audit)
+
+Search Console still lists older www `/packages` URLs. The live audit found those paths returning 404, while the replacement `/tour-packages` pages return 200 with self-referencing canonicals. Middleware now permanently redirects `/packages` and its child paths to the equivalent `/tour-packages` paths with HTTP 301. The obsolete `category` filter is discarded; other query parameters are retained. These redirects require deploying this revision. Existing Vercel domain redirects can add a host-normalization hop before the route redirect.
+
+`/lander` is not a current page and is absent from the sitemap; it remains 404. Do not create an empty page or redirect every missing URL to the homepage to inflate indexed-page counts. The http/www homepage should redirect and is not intended to be indexed separately. Search Console's historical examples need recrawling to reflect migration changes; validation does not guarantee indexing.
