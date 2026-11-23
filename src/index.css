@@ -31,7 +31,7 @@ a{
   justify-content: space-around;
   cursor: pointer;
   padding:50px 10px;
-  background-image:linear-gradient(180deg,rgb(255, 189, 145),rgb(255, 233, 226)) ;
+  background-image:linear-gradient(180deg,#e8f5f7,#f7fbfc) ;
 
 
 }
@@ -77,7 +77,7 @@ font-size: 20px;
   filter: saturate(1.5) contrast(1.5);
 }
 .navigation .header h5{
-  color: rgb(136, 13, 13);
+  color: #075e70;
 }
 .navigation .header img{
   width:90px;
@@ -86,7 +86,7 @@ font-size: 20px;
 
 }
 .line-height{
-background-color: rgb(242, 109, 61);
+background-color: #087d93;
 height: 5px;
 }
 .navigation .options ul{
@@ -291,7 +291,7 @@ row-gap: 40px;
   row-gap: 20px;
  padding:30px;
  transition: all 1s;
- background-color: rgb(181, 102, 255);
+ background-color: #0b687a;
   color: white;
  border-radius: 10px;
  cursor: pointer;
@@ -301,7 +301,7 @@ row-gap: 40px;
   color: black;
 }
 .whyToChooseUs .specifications .specification:hover{
- background-color:green;
+ background-color:#087d93;
 
 }
 
@@ -385,7 +385,7 @@ row-gap: 40px;
 }
 
 .car-price {
-  color: green;
+  color: #087d93;
   font-weight: bold;
 }
 
@@ -583,7 +583,7 @@ justify-content: center;
   display: flex;
   align-items: center;
   flex-direction: column;
-  background-color: rgb(59, 59, 59);
+  background-color: #103942;
   color: white;
   padding-top:50px;
   row-gap: 50px;
@@ -644,7 +644,7 @@ row-gap: 10px;
   justify-content: space-between;
   padding: 30px 30px;
   margin-top: -15px;
-  background-color: rgb(255, 228, 219);
+  background-color: #e8f5f7;
 }
 
 .mobileNavBar h2 {
@@ -672,12 +672,12 @@ row-gap: 10px;
   transform: translateY(-10px);
   transition: max-height 0.6s ease, opacity 0.6s ease, transform 0.6s ease;
 
-  color: rgb(115, 33, 33);
+  color: #153640;
   background-image: linear-gradient(
     180deg,
-    rgb(255, 228, 219),
-    rgb(255, 205, 189),
-    rgb(255, 162, 129)
+    #e8f5f7,
+    #d8eef1,
+    #c5e5e9
   );
 }
 
@@ -709,7 +709,7 @@ row-gap: 10px;
 }
 
 .Nav-list ul li:hover {
-  background-color: rgb(13, 0, 255);
+  background-color: #087d93;
   color: white;
 }
 
@@ -949,7 +949,7 @@ font-weight: bolder;
 .seo-links {display:flex;flex-wrap:wrap;gap:12px 24px;padding:20px 30px;background:#111;color:white;font-size:14px;}
 .seo-page {padding:40px 5%;display:flex;flex-direction:column;gap:30px;background:#f7f7f7;}
 .seo-page header,.seo-page section {display:flex;flex-direction:column;gap:16px;}
-.seo-page h1,.seo-page h2,.seo-route-grid a {color:orangered;}
+.seo-page h1,.seo-page h2,.seo-route-grid a {color:#087d93;}
 .seo-route-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
 .seo-route-grid article {background:white;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px;}
 html {scroll-behavior:smooth;}
@@ -973,7 +973,7 @@ html {scroll-behavior:smooth;}
 .offers-journey-cards {align-items:stretch;}
 .offers-journey-cards .offerCard {height:100%;justify-content:flex-start;}
 .offers-journey-cards .offerCard .buttons {margin-top:auto;}
-.journey-details-link {color:#b72f00;font-weight:700;text-align:center;}
+.journey-details-link {color:#087d93;font-weight:700;text-align:center;}
 
 /* CSS determines the visible card count before JavaScript loads. */
 .scroller-container,.car-cards,.rental-carousel {min-width:0;max-width:100%;}

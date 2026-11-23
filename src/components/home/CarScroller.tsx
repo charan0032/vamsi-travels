@@ -5,7 +5,7 @@ import RentalCarousel from "./RentalCarousel";
 export default function CarScroller() {
  return <div className="scroller-container" id="fleet"><div className="scroller-container-header">
  <h2 className="scroller-title text-3xl font-bold"> Our Rental Service Cars</h2>
- <p className="scroller-container-p">Discover the freedom of the open road with our <span style={{fontWeight:"bolder",color:"orangered"}}>Premium Rental Cars</span> . Whether you&apos;re planning a weekend getaway, a business trip, or an adventurous road journey, we have the perfect vehicle to suit your needs. All our cars are well-maintained, fully insured, and ready to drive giving you comfort, safety, and style at the best prices. Book today and make every journey unforgettable!</p>
+ <p className="scroller-container-p">Discover the freedom of the open road with our <span style={{fontWeight:"bolder",color:"var(--accent)"}}>Premium Rental Cars</span> . Whether you&apos;re planning a weekend getaway, a business trip, or an adventurous road journey, we have the perfect vehicle to suit your needs. All our cars are well-maintained, fully insured, and ready to drive giving you comfort, safety, and style at the best prices. Book today and make every journey unforgettable!</p>
  </div><div className="car-cards"><RentalCarousel>        {rentalCars.map((car) => (
           <div key={car.id} className="car-card" id={`rental-car-${car.id}`}>
             <Image unoptimized width={600} height={400} src={car.img} alt={`${car.name} car rental in Kakinada`} className="car-image" />

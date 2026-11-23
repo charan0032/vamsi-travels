@@ -9,7 +9,7 @@ const OfferCard = ({TravelRoute,image,CoveredAreas,Days,TripType,Note,href,descr
   return (
     <div className='offerCard'>
         <div className="image">
-            <p style={{display:"flex",alignItems:"center",justifyContent:"center",columnGap:"10px"}}> <FaMapLocationDot size={30} color='red'/>   {href ? <Link href={href}>{TravelRoute}</Link> : TravelRoute}</p>
+            <p style={{display:"flex",alignItems:"center",justifyContent:"center",columnGap:"10px"}}> <FaMapLocationDot size={30} color='var(--accent)'/>   {href ? <Link href={href}>{TravelRoute}</Link> : TravelRoute}</p>
             <Image unoptimized width={600} height={400} src={image} alt={`${TravelRoute} tour package from Kakinada`} />        
         </div>
         <div className="info">
@@ -17,7 +17,7 @@ const OfferCard = ({TravelRoute,image,CoveredAreas,Days,TripType,Note,href,descr
             <p><b>Area Covered</b> : {CoveredAreas}</p>
             <p><b>Days</b> : {Days}</p>
             <p><b>Trip</b> :{TripType}</p>
-            {Note && <p><b>Note : {Note} - <span style={{color:"orangered",fontWeight:"900"}}> Free</span></b></p>}
+            {Note && <p><b>Note : {Note} - <span style={{color:"var(--accent)",fontWeight:"900"}}> Free</span></b></p>}
         </div>
         {href && <Link className="journey-details-link" href={href}>View itinerary &amp; booking details →</Link>}
         <div className="buttons">
